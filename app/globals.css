@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF8EE;
+  --foreground: #1A1A1A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ff-orange: #FF6B2B;
+  --color-ff-pink: #E8186D;
+  --color-ff-yellow: #FFD60A;
+  --color-ff-lime: #AADB1E;
+  --color-ff-cream: #FFF8EE;
+  --color-ff-dark: #1A1A1A;
+  --color-ff-teal: #00BFA6;
+  --color-ff-purple: #9747FF;
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes arcs-spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: none; }
+  50%       { filter: drop-shadow(0 0 14px rgba(255, 107, 43, 0.55)); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stat-pop {
+  0%   { transform: scale(0.85); opacity: 0.4; }
+  70%  { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─── Hero Entrance ──────────────────────────────────────────────────────── */
+
+.animate-hero {
+  opacity: 0;
+  animation: fadeSlideUp 0.65s ease forwards;
+}
+.animate-hero-d1 { animation-delay: 0.05s; }
+.animate-hero-d2 { animation-delay: 0.18s; }
+.animate-hero-d3 { animation-delay: 0.30s; }
+.animate-hero-d4 { animation-delay: 0.44s; }
+.animate-hero-d5 { animation-delay: 0.58s; }
+
+/* ─── Rainbow Arcs ───────────────────────────────────────────────────────── */
+
+.animate-arcs-spin {
+  animation: arcs-spin 60s linear infinite;
+}
+
+/* ─── Marquee ────────────────────────────────────────────────────────────── */
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Mascot Float ───────────────────────────────────────────────────────── */
+
+.animate-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* ─── Pulse Glow (uses filter to avoid box-shadow conflicts) ─────────────── */
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+.animate-pulse-glow:hover {
+  animation-play-state: paused;
+  filter: none;
+}
+
+/* ─── Scroll-Driven Section Reveals ─────────────────────────────────────── */
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    opacity: 0;
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 22%;
+  }
+
+  .stat-pop {
+    animation: stat-pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* ─── Scroll Progress Bar ────────────────────────────────────────────────── */
+
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #FF6B2B;
+  transform-origin: left center;
+  z-index: 200;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  #progress-bar {
+    transform: scaleX(0);
+    animation: progress-grow linear;
+    animation-timeline: scroll();
+  }
+}
+
+/* ─── Nav Active State (CSS :target) ─────────────────────────────────────── */
+
+html:has(#home:target) nav a[href="#home"],
+html:has(#speakers:target) nav a[href="#speakers"],
+html:has(#community:target) nav a[href="#community"],
+html:has(#faq:target) nav a[href="#faq"] {
+  color: #FF6B2B;
+  border-bottom: 2px solid #FF6B2B;
+  padding-bottom: 2px;
+}
+
+/* ─── Mobile Nav (CSS :has checkbox toggle) ──────────────────────────────── */
+
+.mobile-menu {
+  display: none;
+}
+
+nav:has(#nav-toggle:checked) .mobile-menu {
+  display: block;
+}
+
+.ham-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #1A1A1A;
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  transform-origin: center;
+}
+
+nav:has(#nav-toggle:checked) .ham-line-1 {
+  transform: translateY(8px) rotate(45deg);
+}
+nav:has(#nav-toggle:checked) .ham-line-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+nav:has(#nav-toggle:checked) .ham-line-3 {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ─── FAQ Details/Summary Styling ────────────────────────────────────────── */
+
+.faq-item {
+  border: 2px solid #1A1A1A;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  transition: background 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.faq-item summary:hover {
+  background: #FFF8EE;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid #1A1A1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.125rem;
+  transition: transform 0.22s ease;
+  color: #1A1A1A;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+  background: #FFF8EE;
+}
+
+.faq-item[open] .faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-answer-inner p {
+  padding: 0 1.5rem 1.25rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-hero {
+    opacity: 1;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    #progress-bar {
+      transform: scaleX(1);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-reveal,
+    .stat-pop {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
