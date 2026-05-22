@@ -1,85 +1,18 @@
 import FAQ from '@/components/FAQ'
-
-// ─── Data ────────────────────────────────────────────────────────────────────
-
-const speakers = [
-  { initials: 'SK', name: 'Sarah Kim', role: 'Lead Designer', company: 'DesignLab', color: '#FF6B2B', tag: 'Design Systems', tagColor: '#FFD60A' },
-  { initials: 'MR', name: 'Marcus Reid', role: 'Founder', company: 'FlowAgency', color: '#E8186D', tag: 'Freelancing', tagColor: '#AADB1E' },
-  { initials: 'AL', name: 'Aisha Lowe', role: 'Dev Advocate', company: 'Webflow', color: '#9747FF', tag: 'No-Code', tagColor: '#FF6B2B' },
-  { initials: 'TO', name: 'Tom Okoro', role: 'Creative Director', company: 'Studio88', color: '#00BFA6', tag: 'Branding', tagColor: '#E8186D' },
-  { initials: 'JP', name: 'Julia Park', role: 'UX Engineer', company: 'Novu', color: '#FFD60A', tag: 'Interactions', tagColor: '#9747FF' },
-  { initials: 'DS', name: 'David Singh', role: 'Growth Lead', company: 'LaunchPad', color: '#AADB1E', tag: 'Growth', tagColor: '#FF6B2B' },
-  { initials: 'CR', name: 'Cleo Rivers', role: 'Accessibility Lead', company: 'A11yFirst', color: '#FF6B2B', tag: 'Accessibility', tagColor: '#00BFA6' },
-  { initials: 'NW', name: 'Nate Walsh', role: 'Animation Dev', company: 'MotionHQ', color: '#E8186D', tag: 'Motion Design', tagColor: '#FFD60A' },
-]
-
-const testimonials = [
-  {
-    quote: "FlowFest completely changed the way I think about community. I left with 10 new collaborators and a ton of inspiration.",
-    name: 'Priya Mehta',
-    role: 'Freelance Designer',
-    initials: 'PM',
-    color: '#FF6B2B',
-  },
-  {
-    quote: "The energy at FlowFest is unreal. It's not just a conference — it's a movement. Can't wait for the next one.",
-    name: 'Jake Torres',
-    role: 'Agency Owner',
-    initials: 'JT',
-    color: '#E8186D',
-  },
-  {
-    quote: "I came as an attendee, spoke the following year, and now I'm a sponsor. FlowFest is genuinely the best in the space.",
-    name: 'Lena Fischer',
-    role: 'Design Lead at Craft',
-    initials: 'LF',
-    color: '#9747FF',
-  },
-  {
-    quote: "Every talk was packed with real insights, not fluff. The workshops alone were worth the ticket price.",
-    name: 'Omar Hussain',
-    role: 'No-Code Developer',
-    initials: 'OH',
-    color: '#00BFA6',
-  },
-  {
-    quote: "The vibe is festival, the content is world-class. FlowFest nails the balance between fun and learning.",
-    name: 'Zara Thompson',
-    role: 'Creative Director',
-    initials: 'ZT',
-    color: '#AADB1E',
-  },
-  {
-    quote: "Honestly felt like a family reunion for web builders. I've been to dozens of conferences — none compare.",
-    name: 'Ben Nakamura',
-    role: 'Product Designer',
-    initials: 'BN',
-    color: '#FFD60A',
-  },
-]
-
-const stats = [
-  { value: '2,400+', label: 'Attendees' },
-  { value: '40+', label: 'Speakers' },
-  { value: '12', label: 'Cities' },
-  { value: '5', label: 'Years Running' },
-]
-
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Speakers', href: '#speakers' },
-  { label: 'Community', href: '#community' },
-  { label: 'FAQ', href: '#faq' },
-]
-
-const tickerItems = [
-  { label: '✦ WebFlow Conf', bg: '#FF6B2B', fg: '#1A1A1A' },
-  { label: '✦ FlowFest 2025', bg: '#FFD60A', fg: '#1A1A1A' },
-  { label: '✦ Get Tickets',   bg: '#AADB1E', fg: '#1A1A1A' },
-  { label: '✦ Meet Speakers', bg: '#00BFA6', fg: '#1A1A1A' },
-  { label: '✦ Join the Fest', bg: '#9747FF', fg: '#ffffff' },
-  { label: '✦ Spring 2025',   bg: '#E8186D', fg: '#ffffff' },
-]
+import {
+  brand,
+  communitySection,
+  footer,
+  hero,
+  navLinks,
+  speakers,
+  speakersSection,
+  stats,
+  testimonials,
+  testimonialsSection,
+  tickerItems,
+  waitlistSection,
+} from '@/content/site'
 
 // ─── Hero Rainbow Arcs ───────────────────────────────────────────────────────
 
@@ -194,10 +127,10 @@ export default function Home() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#FF6B2B] border-2 border-[#1A1A1A] flex items-center justify-center">
-              <span className="text-white font-black text-xs">F!</span>
+              <span className="text-white font-black text-xs">{brand.mark}</span>
             </div>
             <span className="font-black text-[#1A1A1A] text-xl tracking-tight">
-              Flow<span className="text-[#FF6B2B]">Fest</span>
+              {brand.nameLeading}<span className="text-[#FF6B2B]">{brand.nameAccent}</span>
             </span>
           </a>
 
@@ -218,10 +151,10 @@ export default function Home() {
           {/* Right side: CTA + hamburger */}
           <div className="flex items-center gap-3">
             <a
-              href="#tickets"
+              href={`#${waitlistSection.id}`}
               className="bg-[#FF6B2B] text-white font-black text-sm px-6 py-2.5 rounded-full border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] hover:shadow-[5px_5px_0px_#1A1A1A] hover:-translate-y-0.5 transition-all"
             >
-              Get Tickets
+              {hero.navCta}
             </a>
 
             {/* Hamburger — mobile only */}
@@ -266,60 +199,59 @@ export default function Home() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-[#FFD60A] border-2 border-[#1A1A1A] rounded-full px-5 py-2 mb-8 shadow-[3px_3px_0px_#1A1A1A] animate-hero animate-hero-d1">
             <span className="text-xs font-black uppercase tracking-widest text-[#1A1A1A]">
-              ★ The Next Fest Tour — 2025
+              ★ {hero.badge}
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="font-black text-[#1A1A1A] text-5xl md:text-7xl leading-[1.05] tracking-tight mb-6 animate-hero animate-hero-d2">
-            <span className="text-[#FF6B2B]">WebFlow chat,</span>
-            <br />
-            festival vibes,
-            <br />
-            <span className="text-[#E8186D]">good times,</span>
-            <br />
-            launch friends!
+            {hero.headlineLines.map((line, index) => (
+              <span key={line.text}>
+                <span style={line.color ? { color: line.color } : undefined}>{line.text}</span>
+                {index < hero.headlineLines.length - 1 && <br />}
+              </span>
+            ))}
           </h1>
 
           {/* Sub-text */}
           <p className="text-[#444] text-lg md:text-xl max-w-xl mb-3 leading-relaxed animate-hero animate-hero-d3">
-            The community event for web builders, no-code creators, and everyone who ships beautiful things on the internet.
+            {hero.description}
           </p>
           <p className="text-[#888] font-semibold text-sm mb-10 tracking-wide uppercase animate-hero animate-hero-d3">
-            Multiple cities · Spring &amp; Summer 2025
+            {hero.meta}
           </p>
 
           {/* CTA buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 mb-16 animate-hero animate-hero-d4">
             <a
-              href="#tickets"
+              href={`#${waitlistSection.id}`}
               className="bg-[#FF6B2B] text-white font-black text-base px-10 py-4 rounded-full border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] hover:shadow-[6px_6px_0px_#1A1A1A] hover:-translate-y-0.5 transition-all animate-pulse-glow"
             >
-              Get Your Ticket →
+              {hero.primaryCta}
             </a>
             <a
-              href="#speakers"
+              href={`#${speakersSection.id}`}
               className="bg-white text-[#1A1A1A] font-bold text-base px-10 py-4 rounded-full border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] hover:shadow-[6px_6px_0px_#1A1A1A] hover:-translate-y-0.5 transition-all"
             >
-              Meet the Speakers
+              {hero.secondaryCta}
             </a>
           </div>
 
           {/* Attendee avatar row */}
           <div className="flex items-center justify-center gap-3 flex-wrap animate-hero animate-hero-d5">
             <div className="flex -space-x-3">
-              {(['#FF6B2B','#E8186D','#9747FF','#00BFA6','#FFD60A','#AADB1E'] as const).map((c, i) => (
+              {speakers.slice(0, 6).map((speaker, i) => (
                 <div
-                  key={i}
+                  key={speaker.name}
                   className="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-black"
-                  style={{ backgroundColor: c, zIndex: 6 - i }}
+                  style={{ backgroundColor: speaker.color, zIndex: 6 - i }}
                 >
-                  {['SK','MR','AL','TO','JP','DS'][i]}
+                  {speaker.initials}
                 </div>
               ))}
             </div>
             <p className="text-sm text-[#666] font-semibold">
-              <span className="text-[#1A1A1A] font-black">2,400+</span> community members
+              <span className="text-[#1A1A1A] font-black">{hero.attendeeLead}</span> {hero.attendeeText}
             </p>
           </div>
         </div>
@@ -344,18 +276,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Speakers ─────────────────────────────────────────────────────── */}
-      <section id="speakers" className="py-20 px-6 bg-[#FFF8EE]">
+      {/* ── Guests ───────────────────────────────────────────────────────── */}
+      <section id={speakersSection.id} className="py-20 px-6 bg-[#FFF8EE]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-block bg-[#E8186D] text-white text-sm font-black px-4 py-1 rounded-full mb-4 border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] uppercase tracking-wide">
-              2025 Lineup
+              {speakersSection.badge}
             </span>
             <h2 className="text-4xl md:text-5xl font-black text-[#1A1A1A] leading-tight">
-              Meet the <span className="text-[#FF6B2B]">Speakers</span>
+              {speakersSection.titleLeading} <span className="text-[#FF6B2B]">{speakersSection.titleAccent}</span>
             </h2>
             <p className="text-[#666] mt-4 text-lg max-w-xl mx-auto">
-              World-class creators, builders, and community leaders sharing what&apos;s working right now.
+              {speakersSection.description}
             </p>
           </div>
 
@@ -370,37 +302,37 @@ export default function Home() {
               href="#"
               className="inline-flex items-center gap-2 bg-white font-bold text-[#1A1A1A] px-8 py-3 rounded-full border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] hover:shadow-[5px_5px_0px_#1A1A1A] hover:-translate-y-0.5 transition-all"
             >
-              View all speakers →
+              {speakersSection.cta}
             </a>
           </div>
         </div>
       </section>
 
-      {/* ── Flo! Mascot Section ───────────────────────────────────────────── */}
+      {/* ── Fig! Mascot Section ───────────────────────────────────────────── */}
       <section id="community" className="py-20 px-6 bg-[#FF6B2B] border-y-2 border-[#1A1A1A]">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           {/* Text side */}
           <div>
             <span className="inline-block bg-[#FFD60A] text-[#1A1A1A] text-sm font-black px-4 py-1 rounded-full mb-6 border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] uppercase tracking-wide">
-              Our Community
+              {communitySection.badge}
             </span>
             <h2
               className="text-7xl md:text-9xl font-black text-white leading-none tracking-tighter mb-6"
               style={{ textShadow: '6px 6px 0px #1A1A1A' }}
             >
-              Flo!
+              {communitySection.title}
             </h2>
             <p className="text-white text-xl font-semibold leading-relaxed mb-4">
-              Flo is the heart of FlowFest — our vibrant community mascot and spirit guide for everything web-build.
+              {communitySection.intro}
             </p>
             <p className="text-[#FFE8DC] text-lg leading-relaxed mb-8">
-              She represents the energy, curiosity, and creativity that every FlowFest attendee brings to the table. Whether you&apos;re a seasoned pro or just starting out, Flo&apos;s got your back.
+              {communitySection.body}
             </p>
             <a
               href="#"
               className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white font-black px-8 py-4 rounded-full border-2 border-[#1A1A1A] shadow-[4px_4px_0px_white] hover:shadow-[6px_6px_0px_white] hover:-translate-y-0.5 transition-all"
             >
-              Join the community
+              {communitySection.cta}
             </a>
           </div>
 
@@ -429,7 +361,7 @@ export default function Home() {
                   </div>
                   {/* Name tag */}
                   <div className="bg-[#1A1A1A] text-[#FFD60A] font-black text-2xl px-6 py-2 rounded-full">
-                    Flo!
+                    {communitySection.title}
                   </div>
                 </div>
               </div>
@@ -471,10 +403,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-block bg-[#9747FF] text-white text-sm font-black px-4 py-1 rounded-full mb-4 border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] uppercase tracking-wide">
-              The Community Speaks
+              {testimonialsSection.badge}
             </span>
             <h2 className="text-4xl md:text-5xl font-black text-[#1A1A1A] leading-tight">
-              What people <span className="text-[#E8186D]">are saying</span>
+              {testimonialsSection.titleLeading} <span className="text-[#E8186D]">{testimonialsSection.titleAccent}</span>
             </h2>
           </div>
 
@@ -491,41 +423,41 @@ export default function Home() {
         <FAQ />
       </div>
 
-      {/* ── Ticket CTA ───────────────────────────────────────────────────── */}
-      <section id="tickets" className="py-24 px-6 bg-[#FFD60A] border-t-2 border-b-2 border-[#1A1A1A]">
+      {/* ── Waitlist CTA ─────────────────────────────────────────────────── */}
+      <section id={waitlistSection.id} className="py-24 px-6 bg-[#FFD60A] border-t-2 border-b-2 border-[#1A1A1A]">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-block bg-[#1A1A1A] text-white text-sm font-black px-4 py-1 rounded-full mb-6 uppercase tracking-wide">
-            Limited Spots Available
+            {waitlistSection.badge}
           </div>
           <h2
             className="text-5xl md:text-7xl font-black text-[#1A1A1A] leading-tight mb-6"
             style={{ textShadow: '4px 4px 0px rgba(0,0,0,0.1)' }}
           >
-            Get your ticket
+            {waitlistSection.titleLeading}
             <br />
-            <span className="text-[#FF6B2B]">here!</span>
+            <span className="text-[#FF6B2B]">{waitlistSection.titleAccent}</span>
           </h2>
           <p className="text-[#444] text-xl max-w-xl mx-auto mb-10">
-            Join thousands of web builders for the most energetic design and development festival of the year.
+            {waitlistSection.description}
           </p>
 
           {/* Email form */}
           <form className="flex flex-col sm:flex-row items-stretch gap-3 max-w-md mx-auto mb-8">
             <input
               type="email"
-              placeholder="your@email.com"
+              placeholder={waitlistSection.inputPlaceholder}
               className="flex-1 px-6 py-4 rounded-full border-2 border-[#1A1A1A] font-semibold text-[#1A1A1A] bg-white shadow-[3px_3px_0px_#1A1A1A] outline-none focus:shadow-[5px_5px_0px_#1A1A1A] transition-all placeholder:text-[#999]"
             />
             <button
               type="submit"
               className="bg-[#FF6B2B] text-white font-black px-8 py-4 rounded-full border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] hover:shadow-[5px_5px_0px_#1A1A1A] hover:-translate-y-0.5 transition-all whitespace-nowrap"
             >
-              Reserve My Spot →
+              {waitlistSection.button}
             </button>
           </form>
 
           <p className="text-sm text-[#666] font-medium">
-            No spam, ever. Cancel anytime. Early bird pricing ends soon.
+            {waitlistSection.note}
           </p>
         </div>
       </section>
@@ -538,14 +470,14 @@ export default function Home() {
             <div className="md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-full bg-[#FF6B2B] border-2 border-white/20 flex items-center justify-center">
-                  <span className="text-white font-black text-xs">F!</span>
+                  <span className="text-white font-black text-xs">{brand.mark}</span>
                 </div>
                 <span className="font-black text-white text-xl tracking-tight">
-                  Flow<span className="text-[#FF6B2B]">Fest</span>
+                  {brand.nameLeading}<span className="text-[#FF6B2B]">{brand.nameAccent}</span>
                 </span>
               </div>
               <p className="text-white/50 text-sm leading-relaxed mb-6">
-                The community festival for web builders. Festival vibes, world-class content.
+                {footer.description}
               </p>
               {/* Social icons */}
               <div className="flex gap-3">
@@ -563,9 +495,9 @@ export default function Home() {
 
             {/* Event links */}
             <div>
-              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">Event</h4>
+              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">{footer.eventHeading}</h4>
               <ul className="space-y-3">
-                {['Speakers', 'Schedule', 'Workshops', 'Sponsors', 'Venue'].map((l) => (
+                {footer.eventLinks.map((l) => (
                   <li key={l}>
                     <a href="#" className="text-white/50 text-sm hover:text-white transition-colors">{l}</a>
                   </li>
@@ -575,9 +507,9 @@ export default function Home() {
 
             {/* Community links */}
             <div>
-              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">Community</h4>
+              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">{footer.communityHeading}</h4>
               <ul className="space-y-3">
-                {['About Flo!', 'Discord', 'Newsletter', 'Blog', 'Podcast'].map((l) => (
+                {footer.communityLinks.map((l) => (
                   <li key={l}>
                     <a href="#" className="text-white/50 text-sm hover:text-white transition-colors">{l}</a>
                   </li>
@@ -587,9 +519,9 @@ export default function Home() {
 
             {/* Resources */}
             <div>
-              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">Resources</h4>
+              <h4 className="font-black text-white text-sm uppercase tracking-widest mb-5">{footer.resourcesHeading}</h4>
               <ul className="space-y-3">
-                {['Speaker Applications', 'Volunteer', 'Press Kit', 'Contact Us', 'FAQ'].map((l) => (
+                {footer.resourceLinks.map((l) => (
                   <li key={l}>
                     <a href="#" className="text-white/50 text-sm hover:text-white transition-colors">{l}</a>
                   </li>
@@ -600,7 +532,7 @@ export default function Home() {
 
           {/* Bottom bar */}
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/30 text-sm">© 2025 FlowFest. All rights reserved.</p>
+            <p className="text-white/30 text-sm">{footer.copyright}</p>
             <div className="flex gap-6">
               {['Privacy Policy', 'Terms of Service', 'Code of Conduct'].map((l) => (
                 <a key={l} href="#" className="text-white/30 text-xs hover:text-white/60 transition-colors">
